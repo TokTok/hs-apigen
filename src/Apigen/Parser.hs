@@ -73,7 +73,7 @@ go (FunctionPrototype [ret] name params              ) = return [Function ret na
 
 go (FunctionDecl Global func) = return func
 go (TypedefFunction [Function (BuiltinType Void) name params]) = return [CallbackTypeDecl name params]
-go (Typedef         [BuiltinType (UInt B32)]     name        ) = return [IdTypeDecl name]
+go (Typedef         [BuiltinType (UInt B32)]     name []     ) = return [IdTypeDecl name]
 
 go (Enumerator name _) = return [EnumMember name]
 go (EnumConsts (Just name) enums  ) = mkEnum name enums
@@ -84,8 +84,8 @@ go (TyPointer [           BuiltinType Char ]) = return [BuiltinType String]
 go (TyPointer [           Typename ty      ]) = return [     PointerType ty]
 go (TyPointer [ConstType (Typename ty     )]) = return [ConstPointerType ty]
 
-go (DeclSpecArray (Just [expr]))                                  = return [SizedArrayType (BuiltinType Void) expr]
-go (DeclSpecArray Nothing)                                        = return [ArrayType Void]
+go (DeclSpecArray _ (Just [expr]))                                = return [SizedArrayType (BuiltinType Void) expr]
+go (DeclSpecArray _ Nothing)                                      = return [ArrayType Void]
 go (VarDecl [           BuiltinType ty ] name [[ArrayType Void]]) = return [Var (ArrayType      ty     ) name]
 go (VarDecl [ConstType (BuiltinType ty)] name [[ArrayType Void]]) = return [Var (ConstArrayType ty     ) name]
 go (VarDecl [Typename ty               ] name [[ArrayType Void]]) = return [Var (UserArrayType  ty     ) name]
@@ -105,7 +105,7 @@ go (Struct ty _)                   = return [TypeDecl ty]
 go (TyStruct ty)                   = return [Typename ty]
 go (TyUserDefined ty)              = return [Typename ty]
 go (TyFunc ty)                     = return [CallbackType ty]
-go (Typedef [Typename ty] _)       = return [TypeDecl ty]
+go (Typedef [Typename ty] _ _)     = return [TypeDecl ty]
 
 go (TyStd (L _ _ TY_void    ))     = return [BuiltinType Void]
 go (TyStd (L _ _ TY_char    ))     = return [BuiltinType Char]

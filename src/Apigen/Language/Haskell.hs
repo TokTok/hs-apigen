@@ -158,7 +158,7 @@ generator = astActions
                 State.modify (genFunction retTy name args:)
             Struct (L _ _ name) _ ->
                 State.modify (genStruct name:)
-            Typedef _ (L _ _ name) ->
+            Typedef _ (L _ _ name) _ ->
                 State.modify (genStruct name:)
             TypedefFunction (Fix (FunctionPrototype retTy (L _ _ name) args)) ->
                 State.modify (genFuncType retTy name args:)
